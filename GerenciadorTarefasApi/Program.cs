@@ -1,3 +1,8 @@
+using GerenciadorTarefasApi.Infra.Repositories.Interfaces;
+using GerenciadorTarefasApi.Services;
+using GerenciadorTarefasApi.Services.Interfaces;
+using GerenciadorTarefasApi.Infra.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -8,6 +13,10 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+builder.Services.AddScoped<ITarefaService, TarefaService>();
+
+builder.Services.AddScoped<ITarefaRepository, TarefaRepository>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
