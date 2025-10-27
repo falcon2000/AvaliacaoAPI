@@ -1,11 +1,13 @@
-using System;
-using GerenciadorTarefasApi.Entities;
 using GerenciadorTarefasApi.Infra.DTOs;
 
 namespace GerenciadorTarefasApi.Services.Interfaces;
 
 public interface ITarefaService
 {
-  List<Tarefa> ObterTodos();
-  CriarTarefaDto Adicionar(CriarTarefaDto novaTarefa);
+    List<TarefaDto> ObterTodos();
+    TarefaDto ObterPorId(int id);
+    TarefaDto Adicionar(CriarTarefaDto TarefaDto);
+    TarefaDto Atualizar(int id, AtualizarTarefaDto tarefaDto);
+    bool Remover(int id);
+    List<TarefaDto> ObterUsuarioPorId(int usuarioId);
 }

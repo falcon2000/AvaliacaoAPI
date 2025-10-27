@@ -1,11 +1,15 @@
 using System;
 using GerenciadorTarefasApi.Entities;
-using GerenciadorTarefasApi.Infra.DTOs;
 
 namespace GerenciadorTarefasApi.Infra.Repositories.Interfaces;
 
 public interface ITarefaRepository
 {
-  List<Tarefa> ObterTodos();
-  CriarTarefaDto Adicionar(CriarTarefaDto novaTarefa);
+    List<Tarefa> ObterTodos();
+    Tarefa? ObterPorId(int id);
+    List<Tarefa> ObterUsuarioPorId(int usuarioId);
+    Tarefa Adicionar(Tarefa novaTarefa);
+    Tarefa? Atualizar(Tarefa tarefaAtualizada);
+    bool Remover(int id);
+    bool Existente(int id);
 }
